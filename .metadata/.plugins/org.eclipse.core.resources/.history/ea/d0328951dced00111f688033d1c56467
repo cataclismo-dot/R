@@ -1,0 +1,146 @@
+package tienda.amodelo;
+
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.util.ArrayList;
+
+
+
+/*Clase ProductoManager
+Crea en tienda.modelo la clase ProductoManager, encargada de la lógica relacionada con
+los productos y del acceso al fichero. Ninguna otra clase debe abrir el fichero de productos:
+tanto la consola como el formulario de la Parte 2 lo harán a través de esta clase. Tendrá
+estos atributos privados:
+• productos (ArrayList<Producto>): productos cargados en memoria.
+• rutaArchivo (String): ruta del fichero de productos.
+La clase definirá como constantes de clase el número de campos de una línea (4) y el
+separador (la coma). CODIGO_CATALOGO con el valor "TPL-2611" .
+El constructor recibe la ruta del fichero y crea la lista vacía:
+ProductoManager manager = new ProductoManager("listadoProductos.txt");
+Los métodos de esta clase se describen junto a la opción del menú que los utiliza. Ninguno
+de ellos lee datos del teclado: los datos que necesitan se piden en ProgramaPrincipal y se
+pasan como parámetros.*/
+
+/*+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+
+/*
+ * Opción 1: leer productos desde el archivo (1,75 puntos)
+Implementa en ProductoManager el método leerProductosDesdeArchivo(), que lee el
+fichero línea a línea y carga en el ArrayList los productos correctos. Funcionará así:
+• Las líneas vacías se ignoran y no cuentan como erróneas.
+• Una línea es correcta si tiene exactamente 4 campos, el código es un número
+entero, el precio es un número decimal y el nombre y la categoría no están vacíos.
+Por cada línea correcta se crea un objeto Producto y se añade a la lista.
+• Una línea es errónea si no cumple alguna de las condiciones anteriores. No se
+carga y se muestra su número de línea y su contenido.
+• Al terminar, se muestra cuántos productos se han cargado correctamente y cuántos
+no.
+• Si el fichero no existe, controlar las excepciones como hemos visto en las
+videoconferencias.
+ */
+
+/*+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+
+/*Opción 2: mostrar productos cargados (0,75 puntos)
+Implementa mostrarProductos(), que muestra en forma de tabla los productos del ArrayList
+sin volver a leer el fichero:
+• La tabla tendrá una cabecera con las columnas código, nombre, categoría y precio, y
+cada producto se mostrará con su toString().
+• Las columnas deben quedar alineadas: utiliza String.format o printf con anchos
+fijos (por ejemplo, %-32s para el nombre).
+• Al final se mostrará el número total de productos.
+• Si todavía no se ha cargado ningún producto, se mostrará el mensaje No hay
+productos cargados en memoria.*/
+
+
+public class ProductoManager {
+	
+	public static final int NUM_CAMPOS = 4; 
+    public static final String SEPARADOR = ",";
+    private ArrayList<Producto> productos;
+    private String rutaArchivo;
+    
+    
+    public ProductoManager (String rutaArchivo) {
+    	this.rutaArchivo = rutaArchivo;
+    	this.productos = new ArrayList<>();
+    	 
+    }
+    
+    public void mostrarProductos() {
+    if(productos.isEmpty()) {
+    	System.out.println("NO hay productos cargados en memoría!");
+    	return;
+    }
+    	System.out.printf("%-8s %-32s %-18s %10s%n", "CÓDIGO", "NOMBRE", "CATEGORÍA", "PRECIO");
+    	
+    	for (Producto p: productos) {
+		System.out.println(p);
+    	}
+    	System.out.println("Total: " + productos.size() + " productos");
+    }
+
+    public void leerProductosDesdeArchivo() {
+    	productos.clear();
+    	
+    	try (BufferedReader br = new BufferedReader(new FileReader(rutaArchivo))) { 
+    		String linea; 
+    	while ((linea = br.readLine()) != null) {
+
+    		if (linea.trim().isEmpty()) { continue; }
+    		String[] partes = linea.split(SEPARADOR);
+    		if (partes.length != NUM_CAMPOS) { continue; }
+    		
+    		try {
+        	double precio;
+			String categoria;
+			String nombre;
+			int codigo;
+			productos.add(new Producto(codigo = Integer.parseInt(partes[0].trim()), nombre = partes[1].trim(), categoria = partes[2].trim(), precio = Double.parseDouble(partes[3].trim()))); 
+
+    	} catch (NumberFormatException e) {
+        	System.out.println("ERROR de formato: " + e.getMessage());
+    	}
+    	} System.out.println(productos.size());
+    	} catch (IOException e) {
+    		System.out.println("Error al leer el archivo: " + e.getMessage());
+    	}
+    	}
+    	
+   
+    public void agregarProducto(Producto p) {
+    	productos.add(p);
+    try (BufferedWriter bw = new BufferedWriter(new FileWriter (rutaArchivo, true))) {
+    	bw.write(p.toLineaFichero().trim());
+		bw.newLine();
+    		} catch (IOException e){
+    			System.out.println("ERROOOOOOR");  			
+    		}
+    }
+    
+    public void calcularPrecioMedioPorCategoria(String categoria) {
+    	
+    	double suma = 0; 
+    	int contador = 0;
+
+    	for (Producto p : productos) {
+    		if (p.getCategoria() != null && p.getCategoria().equalsIgnoreCase(categoria.trim()))
+    	suma += p.getPrecio();
+    	contador++;
+    	}
+    	if(contador == 0) System.out.println("No hay productos en esta categoría");
+    	else System.out.println(suma/contador);
+    }
+    	
+
+	
+		
+	
+		
+	}
+	
+	
+	

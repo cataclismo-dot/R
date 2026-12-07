@@ -1,0 +1,5 @@
+package tienda.amodelo;
+
+public class ProductoManager {
+
+}

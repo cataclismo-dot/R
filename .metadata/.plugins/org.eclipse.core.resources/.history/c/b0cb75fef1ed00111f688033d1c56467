@@ -1,0 +1,103 @@
+101,Teclado Mecánico,Periféricos,59.99
+102,Ratón Inalámbrico,Periféricos,25.50
+103,Monitor 24 pulgadas,Monitores,149.99
+104,SSD 1TB,Almacenamiento,99.99
+105,Memoria RAM 16GB,Memoria,79.99
+106,Disco Duro Externo 2TB,Almacenamiento,89.99
+107,Lector de Tarjetas SD,Periféricos,15.99
+108,Webcam HD,Periféricos,39.99
+109,Fuente de Alimentación 600W,Componentes,55.99
+110,Placa Base ATX,Componentes,120.99
+111,Procesador Intel i5,Componentes,199.99
+112,Procesador AMD Ryzen 5,Componentes,189.99
+113,Monitor 27 pulgadas,Monitores,209.99
+114,Teclado Inalámbrico,Periféricos,29.99
+115,SSD 500GB,Almacenamiento,69.99
+116,Memoria RAM 32GB,Memoria,149.99
+117,Tarjeta Gráfica NVIDIA GTX 1660,Componentes,249.99
+118,Tarjeta Gráfica AMD RX 5600,Componentes,239.99
+119,Router Wi-Fi 6,Redes,129.99
+120,Adaptador USB Wi-Fi,Redes,19.99
+121,Altavoces Bluetooth,Periféricos,45.99
+122,Impresora Multifunción,Periféricos,89.99
+123,Portátil 15 pulgadas,Portátiles,799.99
+124,Portátil Gaming 17 pulgadas,Portátiles,1499.99
+125,Disco Duro Externo 1TB,Almacenamiento,59.99
+126,Micrófono USB,Periféricos,39.99
+127,Alfombrilla RGB,Periféricos,24.99
+128,Repetidor Wi-Fi,Redes,29.99
+129,Monitor 32 pulgadas,Monitores,329.99
+130,Procesador Intel i7,Componentes,299.99
+131,Caja ATX,Componentes,69.99
+132,Hub USB 3.0,Periféricos,15.99
+133,Lector de Blu-ray Externo,Periféricos,49.99
+134,Cámara de Seguridad IP,Redes,99.99
+135,Tablet 10 pulgadas,Tablets,199.99
+136,Ratón Gaming RGB,Periféricos,45.99
+137,Teclado RGB,Periféricos,69.99
+138,SSD 2TB,Almacenamiento,159.99
+139,Cable HDMI 2m,Accesorios,9.99
+140,Portátil Ultrabook,Portátiles,999.99
+141,Procesador AMD Ryzen 7,Componentes,329.99
+142,Memoria RAM 8GB,Memoria,39.99
+143,Impresora Láser,Periféricos,129.99
+144,Portátil 14 pulgadas,Portátiles,649.99
+145,Teclado Bluetooth,Periféricos,27.99
+146,Tarjeta de Sonido Externa,Periféricos,59.99
+147,Memoria USB 128GB,Almacenamiento,19.99
+148,Disco Duro Interno 2TB,Almacenamiento,79.99
+149,Monitor Curvo 27 pulgadas,Monitores,249.99
+150,Cable USB-C a HDMI,Accesorios,14.99
+151,Cargador USB-C,Accesorios,29.99
+152,Hub USB-C,Accesorios,39.99
+153,Altavoces 2.1,Periféricos,89.99
+154,Router Wi-Fi 5,Redes,49.99
+155,Portátil Gaming 15 pulgadas,Portátiles,1299.99
+156,Tarjeta de Captura,Periféricos,99.99
+157,Disco Duro Externo 500GB,Almacenamiento,39.99
+158,Tablet 8 pulgadas,Tablets,149.99
+159,Lámpara de Escritorio LED,Accesorios,19.99
+160,Base de Refrigeración,Accesorios,29.99
+161,Monitor 4K 28 pulgadas,Monitores,399.99
+162,Procesador Intel i9,Componentes,499.99
+163,SSD 256GB,Almacenamiento,49.99
+164,Teclado Mecánico Compacto,Periféricos,89.99
+165,Memoria RAM 4GB,Memoria,19.99
+166,Portátil 13 pulgadas,Portátiles,599.99
+167,Ratón Vertical,Periféricos,34.99
+168,Teclado Ergonómico,Periféricos,49.99
+169,Tarjeta Gráfica NVIDIA RTX 3060,Componentes,399.99
+170,Tarjeta Gráfica AMD RX 6700,Componentes,379.99
+171,Adaptador Ethernet USB,Redes,15.99
+172,Alfombrilla XXL,Periféricos,19.99
+173,Base para Portátil,Accesorios,22.99
+174,Teclado numérico,Periféricos,11.99
+175,Memoria USB 64GB,Almacenamiento,12.99
+176,Estabilizador de Voltaje,Accesorios,39.99
+177,Webcam Full HD,Periféricos,49.99
+178,Disco Duro Externo 4TB,Almacenamiento,119.99
+179,Monitor 1080p 24 pulgadas,Monitores,179.99
+180,Tablet 12 pulgadas,Tablets,249.99
+181,Portátil Workstation,Portátiles,1999.99
+182,Ratón para Portátil,Periféricos,14.99
+183,SSD Externo 1TB,Almacenamiento,139.99
+184,Placa Base ITX,Componentes,139.99
+185,Switch 8 Puertos,Redes,29.99
+186,Cable VGA 3m,Accesorios,7.99
+187,Cámara de Vigilancia Wi-Fi,Redes,79.99
+188,Ratón con Cable,Periféricos,9.99
+189,Teclado Plegable,Periféricos,39.99
+190,Lector de Huellas,Periféricos,24.99
+191,Memoria RAM 64GB,Memoria,299.99
+192,Tablet con Stylus,Tablets,349.99
+193,Memoria USB 256GB,Almacenamiento,29.99
+194,SSD 120GB,Almacenamiento,29.99
+195,Altavoces USB,Periféricos,19.99,base de datos
+196,Router de Viaje,Redes,39.99,programación
+197,Estuche para Disco Duro,Accesorios,12.99
+198,Teclado Retroiluminado,Periféricos,32.99
+199,Disco Duro Externo 3TB,Almacenamiento,99.99
+200,Cable de Red 5m,Accesorios,8.99101, 12113, 1212121, 1.99
+12, 7546, 987654345678??, 12.00
+1001, pegasus cd-RAM, Almacenamiento, 777.00
+100, Audios Auri..3/, Auriculares, 33.20

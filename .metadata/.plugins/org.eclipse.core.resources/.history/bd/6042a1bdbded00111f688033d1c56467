@@ -1,0 +1,122 @@
+package tienda.consola;
+
+import tienda.amodelo.ProductoManager;
+
+/* Clase ProgramaPrincipal (0,75 puntos)
+Crea en el paquete tienda.consola la clase ProgramaPrincipal con el método main. Al
+empezar, creará un objeto ProductoManager con la ruta del fichero y mostrará
+repetidamente el siguiente menú hasta que el usuario elija Salir:
+1. Leer productos desde el archivo
+2. Mostrar productos cargados
+3. Agregar un nuevo producto al archivo
+4. Calcular precio medio por categoría
+La opción 0. Salir finaliza el programa. Si se elige un número que no está en el menú, se
+mostrará un mensaje de error y se volverá a pedir la opción.
+Recuerda modularizar el programa.
+
+Control de errores de la entrada por teclado
+Todos los datos que se piden por teclado se deben validar con try/catch. Si el usuario
+introduce un valor incorrecto, se muestra un mensaje de error y se vuelve a pedir el dato
+hasta que sea válido. Para no repetir código, crea en ProgramaPrincipal estos métodos
+privados y estáticos y utilízalos siempre que haya que pedir un dato:
+• pedirEnteroEntreRango(String pregunta, int min, int max): pide un número
+entero hasta que el usuario introduzca un valor válido entre min y max (ambos
+incluidos). Captura la excepción si el texto no es un número.
+• pedirDecimalMinimo(String pregunta, double min): pide un número decimal
+mayor o igual que min. Acepta la coma o el punto como separador decimal.
+• pedirTexto(String pregunta): pide un texto que no puede estar vacío ni contener
+comas, porque la coma es el separador del fichero. */
+
+public class ProgramaPrincipal {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		
+		new ProductoManager("listadoProductos.txt");
+
+
+		/* opcion 1: */
+
+		System.out.println("===== GESTION DE PRODUCTOS ==•==");
+		System.out.println("1. Leer productos desde el archivo");
+		System.out.println("2. Mostrar productos cargados");
+		System.out.println("2. Mostrar productos cargados");
+		System.out.println("3. Agregar un nuevo producto al archivo");
+		System.out.println("4. Calcular precio medio por categoría");
+		System.out.println("0. Salir");
+
+		System.out.println("Selecciona una opción:");
+		System.out.println("Error: el valor debe estar entre 0 y 4.");
+
+		/*
+		 * No hay productos cargados en memoria. Utiliza antes la opción 1. - GESTIÓN DE
+		 * PRODUCTOS -= 1. Leer productos desde el archivo 2. Mostrar productos cargados
+		 * 3. Agregar un nuevo producto al archivo 4. Calcular precio medio por
+		 * categoría 0. Salir Selecciona una opción: 1 Línea 95 errónea: 195, Altavoces
+		 * USB, Periféricos, 19.99, base de datos Línea 96 errónea: 196, Router de
+		 * Viaje, Redes, 39.99, programación Productos cargados correctamente: 98
+		 * Productos no cargados: 2
+		 */
+
+		/* opcion2: */
+
+		 
+		System.out.println("•••= GESTION DE PRODUCTOS •-•••");
+		System.out.println("1. Leer productos desde el archivo");
+		System.out.println("2. Mostrar productos cargados");
+		System.out.println("3. Agregar un nuevo producto al archivo");
+		System.out.println("4. Calcular precio medio por categoría");
+		System.out.println("0. Salir");
+		System.out.println("Selecciona una opción:");
+	
+		
+		
+		System.out.printf("%-8s %-32s %-18s %10s%n", "CÓDIGO", "NOMBRE", "CATEGORÍA", "PRECIO");
+		System.out.printf("%-8s %-32s %-18s %10s%n", "101", "Teclado Mecánico" , "Periféricos" , "59,99 €");
+		System.out.printf("%-8s %-32s %-18s %10s%n", "102", "Ratón InaLámbrico", "Periféricos", "25,50 €");
+		System.out.printf("%-8s %-32s %-18s %10s%n", "103", "Monitor 24 pulgadas" , "Monitores",  "149,99 €");
+		System.out.printf("%-8s %-32s %-18s %10s%n", "104", "SSD 1TB" , "Almacenamiento" , "99,99 €");
+		System.out.printf("%-8s %-32s %-18s %10s%n", "105", "Memoria RAM 16GB" , "Memoria", "79,99 €");
+		System.out.printf("%-8s %-32s %-18s %10s%n", "106", "Disco Duro Externo 2TB" , "Almacenamiento" , "89,99 €");
+		System.out.printf("%-8s %-32s %-18s %10s%n", "107", "Lector de Tarjetas SD" , "Periféricos" , "15,99 €");
+		System.out.printf("%-8s %-32s %-18s %10s%n", "108", "Webcam HD", "Periféricos", "39,99 €"); 
+		System.out.printf("%-8s %-32s %-18s %10s%n", "109", "Fuente de Alimentación 600W" , "Componentes" , "55,99 €");
+		System.out.printf("%-8s %-32s %-18s %10s%n", "110", "Placa Base ATX" , "Componentes" , "120,99 €");
+		System.out.printf("%-8s %-32s %-18s %10s%n", "198", "Teclado Retroiluminado", "Periféricos" , "32,99 €"); 
+		System.out.printf("%-8s %-32s %-18s %10s%n", "199", "Disco Duro Externo 3TB" , "Almacenamiento" , "99,99 €");
+		System.out.printf("%-8s %-32s %-18s %10s%n", "200", "Cable de Red 5m" , "Accesorios" , "8,99 €");
+
+		
+		
+		/**
+		 * Opción 3: agregar un nuevo producto al archivo (1 punto) ProgramaPrincipal
+		 * pedirá al usuario el código, el nombre, la categoría y el precio del nuevo
+		 * producto y llamará a agregarProductoAlArchivo(int codigo, String nombre,
+		 * String categoria, double precio), que escribe el producto al final del
+		 * fichero. Este método: • Abre el fichero en modo añadir (new
+		 * FileWriter(rutaArchivo, true)) para no borrar los productos existentes. •
+		 * Escribe una línea con el formato del fichero (puedes utilizar
+		 * toLineaFichero()) y muestra un mensaje de confirmación. • No añade el
+		 * producto al ArrayList: el producto estará en memoria cuando se vuelva a
+		 * ejecutar la opción 1. Los datos se piden con los métodos del apartado Control
+		 * de errores de la entrada por teclado, de modo que el código sea un entero
+		 * mayor que 0, el nombre y la categoría no estén vacíos ni contengan comas y el
+		 * precio sea un número no negativo. En esta opción no hace falta comprobar si
+		 * el código ya existe en el fichero: esa comprobación se hará en el formulario
+		 * de la Parte 2.
+		 */
+
+		/**
+		 * Opción 4: calcular el precio medio por categoría (0,75 puntos)
+		 * ProgramaPrincipal pedirá el nombre de una categoría con pedirTexto() y
+		 * llamará a calcularPrecioMedioPorCategoria(String categoria), que trabaja con
+		 * los productos del ArrayList, no con el fichero: • Si no hay productos
+		 * cargados, mostrará el mensaje No hay productos cargados en memoria. • Contará
+		 * los productos de la categoría y calculará su precio medio, que se mostrará
+		 * con dos decimales. • La comparación no distinguirá mayúsculas y minúsculas:
+		 * redes, Redes y REDES son la misma categoría.
+		 */
+
+	}
+
+}

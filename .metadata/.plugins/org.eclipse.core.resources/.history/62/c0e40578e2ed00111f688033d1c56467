@@ -1,0 +1,92 @@
+package tienda.consola;
+
+import java.util.Scanner;
+
+import tienda.amodelo.Producto;
+import tienda.amodelo.ProductoManager;
+
+public class ProgramaPrincipal {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+		ProductoManager gestor = new ProductoManager("listadoProductos.txt");
+
+		int opcion = 0;
+
+		Scanner sc = new Scanner(System.in);
+
+		// Bucle principal del menú de gestión de productos.
+		do {
+			// imprimir menú y leer opcion con Scanner
+			System.out.println("===== GESTION DE PRODUCTOS ==•==");
+			System.out.println("1. Leer productos desde el archivo");
+			System.out.println("2. Mostrar productos cargados");
+			System.out.println("3. Agregar un nuevo producto al archivo");
+			System.out.println("4. Calcular precio medio por categoría");
+			System.out.println("0. Salir");
+			switch (opcion = sc.nextInt()) {
+
+			// Ejecuta la opción correspondiente elegida por el usuario.
+			case 1:
+				gestor.leerProductosDesdeArchivo();
+				break;
+			// Ejecuta la opción correspondiente elegida por el usuario.
+			case 2:
+				gestor.mostrarProductos();
+				break;
+			// Ejecuta la opción correspondiente elegida por el usuario.
+			case 3:
+				System.out.println("Introduzca los datos:");
+				int codigo;
+				String nombre;
+				String categoria;
+				double precio;
+				codigo = sc.nextInt();
+				sc.nextLine();
+				nombre = sc.nextLine();
+				categoria = sc.nextLine();
+				precio = sc.nextDouble();
+				Producto nuevo = new Producto(codigo, nombre, categoria, precio);
+				gestor.agregarProducto(nuevo);
+				break;
+			// Ejecuta la opción correspondiente elegida por el usuario.
+			case 4:
+				sc.nextLine();
+				String cat = sc.nextLine();
+				gestor.calcularPrecioMedioPorCategoria(cat);
+				break;
+			// Ejecuta la opción correspondiente elegida por el usuario.
+			case 0:
+				System.out.println("Saliendo del programa...");
+				break;
+			default:
+				System.out.println("Opción no válida.");
+			}
+		} while (opcion != 0);
+
+		sc.close();
+
+	}
+
+	private static int pedirEnteroEntreRango(Scanner sc, String pregunta, int min, int max) {
+		int numero = 0;
+		boolean valido = false;
+
+		System.out.print(pregunta);
+		String texto = sc.nextLine().trim();
+
+		try {
+			numero = Integer.parseInt(texto);
+			if (numero < min || numero > max)
+				System.out.println();
+			else
+				valido = true;
+		} catch (NumberFormatException e) {
+			System.out.println("Debe introducir un número entero válido!");
+
+		}
+		return numero;
+	}
+
+}

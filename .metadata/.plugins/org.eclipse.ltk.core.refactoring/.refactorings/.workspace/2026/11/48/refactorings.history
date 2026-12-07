@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;PracticaSwing&apos; to &apos;PracticaSwing_testInterfaces&apos;" description="Rename resource &apos;PracticaSwing&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="/PracticaSwing" name="PracticaSwing_testInterfaces" stamp="1795905871909" updateReferences="true"/>
+</session>
